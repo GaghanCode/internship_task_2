@@ -1,0 +1,573 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ── Gradient Background ── */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ── Floating Background Circles ── */
+.bg-circles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-circles span {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    opacity: 0.08;
+    animation: floatUp 20s linear infinite;
+}
+
+.bg-circles span:nth-child(1) {
+    width: 80px;
+    height: 80px;
+    left: 5%;
+    background: #a855f7;
+    animation-duration: 18s;
+    animation-delay: 0s;
+}
+
+.bg-circles span:nth-child(2) {
+    width: 120px;
+    height: 120px;
+    left: 20%;
+    background: #3b82f6;
+    animation-duration: 22s;
+    animation-delay: 2s;
+}
+
+.bg-circles span:nth-child(3) {
+    width: 60px;
+    height: 60px;
+    left: 40%;
+    background: #ec4899;
+    animation-duration: 16s;
+    animation-delay: 4s;
+}
+
+.bg-circles span:nth-child(4) {
+    width: 150px;
+    height: 150px;
+    left: 60%;
+    background: #6366f1;
+    animation-duration: 25s;
+    animation-delay: 1s;
+}
+
+.bg-circles span:nth-child(5) {
+    width: 90px;
+    height: 90px;
+    left: 80%;
+    background: #8b5cf6;
+    animation-duration: 19s;
+    animation-delay: 3s;
+}
+
+.bg-circles span:nth-child(6) {
+    width: 110px;
+    height: 110px;
+    left: 35%;
+    background: #06b6d4;
+    animation-duration: 21s;
+    animation-delay: 5s;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.08;
+    }
+    90% {
+        opacity: 0.08;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ── Container ── */
+.container {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 35px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    z-index: 1;
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Heading ── */
+h1 {
+    text-align: center;
+    margin-bottom: 28px;
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+h1 .icon {
+    margin-right: 8px;
+}
+
+/* ── Pure CSS Icons ── */
+.icon {
+    display: inline-block;
+    position: relative;
+    vertical-align: middle;
+}
+
+.icon-list {
+    width: 18px;
+    height: 16px;
+}
+.icon-list::before,
+.icon-list::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #a78bfa;
+    border-radius: 1px;
+}
+.icon-list::before { top: 0; }
+.icon-list::after { bottom: 0; }
+.icon-list span,
+.icon-list > span {
+    display: none;
+}
+/* Use box-shadow for middle line */
+.icon-list {
+    box-shadow: 0 -5px 0 0 #a78bfa, 0 5px 0 0 #a78bfa, 0 0 0 0 #a78bfa;
+    background: #a78bfa;
+    background-clip: content-box;
+    padding: 5px 0;
+}
+.icon-list::before,
+.icon-list::after { display: none; }
+
+.icon-plus {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+}
+.icon-plus::before,
+.icon-plus::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+    border-radius: 1px;
+}
+.icon-plus::before {
+    top: 50%; left: 0;
+    width: 100%; height: 2px;
+    transform: translateY(-50%);
+}
+.icon-plus::after {
+    left: 50%; top: 0;
+    width: 2px; height: 100%;
+    transform: translateX(-50%);
+}
+
+.icon-all {
+    width: 14px;
+    height: 14px;
+    margin-right: 3px;
+    border: 2px solid currentColor;
+    border-radius: 3px;
+}
+
+.icon-active {
+    width: 14px;
+    height: 14px;
+    margin-right: 3px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+.icon-active::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+}
+
+.icon-done {
+    width: 14px;
+    height: 14px;
+    margin-right: 3px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+.icon-done::after {
+    content: '';
+    position: absolute;
+    top: 1px; left: 4px;
+    width: 4px; height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.icon-clear {
+    width: 14px;
+    height: 14px;
+    margin-right: 3px;
+}
+.icon-clear::before,
+.icon-clear::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 100%; height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+}
+.icon-clear::before { transform: translate(-50%, -50%) rotate(45deg); }
+.icon-clear::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+/* ── Input Section ── */
+.input-section {
+    display: flex;
+    gap: 10px;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 14px 18px;
+    font-size: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#taskInput::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+#taskInput:focus {
+    border-color: #a78bfa;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.25);
+}
+
+/* ── Add Button ── */
+#addBtn {
+    padding: 14px 22px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+#addBtn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+#addBtn:hover::before {
+    left: 100%;
+}
+
+#addBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+}
+
+#addBtn:active {
+    transform: translateY(0px) scale(0.97);
+}
+
+/* ── Filter Buttons ── */
+.filter-section {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.filter-btn {
+    flex: 1;
+    padding: 10px 12px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 3px 12px rgba(99, 102, 241, 0.35);
+}
+
+
+
+/* ── Task List ── */
+#taskList {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    animation: taskSlideIn 0.35s ease-out;
+    transition: all 0.3s ease;
+}
+
+.task-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+@keyframes taskSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.task-item.removing {
+    animation: taskSlideOut 0.3s ease-in forwards;
+}
+
+@keyframes taskSlideOut {
+    to {
+        opacity: 0;
+        transform: translateX(20px);
+        height: 0;
+        padding: 0;
+        margin: 0;
+        border: 0;
+    }
+}
+
+/* ── Task Text ── */
+.task-text {
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    flex: 1;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.task-text:hover {
+    color: #fff;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ── Delete Button ── */
+.delete-btn {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+}
+
+.delete-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.45);
+}
+
+.delete-btn:active {
+    transform: scale(0.95);
+}
+
+
+
+/* ── Footer ── */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#taskCount {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.clear-btn {
+    padding: 8px 14px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+
+
+/* ── Empty State ── */
+.empty-state {
+    text-align: center;
+    padding: 30px 10px;
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 14px;
+}
+
+.empty-state i {
+    display: block;
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Checkbox Styling ── */
+.task-check {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    margin-right: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.task-check:hover {
+    border-color: #a78bfa;
+}
+
+.task-check:checked {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    border-color: transparent;
+}
+
+.task-check:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    width: 5px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* ── Responsive ── */
+@media (max-width: 560px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    #addBtn {
+        width: 100%;
+    }
+
+    .filter-section {
+        flex-wrap: wrap;
+    }
+}
